@@ -39,10 +39,7 @@ function RootComponent() {
         <HeadContent />
       </head>
       <body>
-        <div id="root">
-
-          <Header />
-          <Outlet />
+        <div id="root">          <Outlet />
 
         </div>
         <Scripts />

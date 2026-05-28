@@ -1,97 +1,76 @@
-o
 # Video Player Demo
 
-This project demonstrates how to optimize a video player using React and Vite. It includes features such as movie listing, detail view, and a custom video player component.
+> Follow-along code repo for the YouTube series by [@shrutikapoor08](https://www.youtube.com/@shrutikapoor08)
 
-## Optimization layers
-### Step 0: Unoptimized video player
+This repo is the **base starting point** for learning how to optimize a React video player app. Each step in the series layers on a new optimization technique, starting from an intentionally unoptimized baseline.
 
-### Step 1: Analyze bundle size
-
-minify, code split
--     minify: true,
-    cssMinify: true,
-     autoCodeSplitting: true,
-     - View in `http://localhost:4000/` using `npx vite-bundle-analyzer --port 4000`
-  - terserOptions -minify : true
-
-- bundle size from 23KB to...
-- view in bundle analyser
-
-
-
-### Step 2 - React optimizations
-1. View components in React Profiler
-   
-2. React Compiler - `pnpm install -D babel-plugin-react-compiler@rc`
-MovieDetail - 5.7ms to render
-MovieCard - 2.8ms to render
-First - 34 re-renders
-Later - 25 re-renders
-
-
-`vite.config.ts` - 
-```
-{
-      babel: {
-        plugins: ['babel-plugin-react-compiler'],
-      },
-    }
-
-```
-
-
-### Step 3 - SSR & Router caching
-1. Move initial data load to the server. Show no fetch calls being made from the client. 
-1. Preload data when mouse is hovered. 
-
-
-### Step 4 - Lazy load images
-FINAL LCP WIN! 
-1. lazy load movie cards
-2. convert hero image to an <img> with `fetchPriorirty = high`
-
-### Step 5 - Homework - Streaming SSR! 
-1. Commments can be streamed in as the user submits. 
 ---
 
+## Architecture
 
-### Prerequisites
-- Node.js (v16 or above)
+```
+Browser
+  └── React (Vite + TanStack Router)
+        ├── Routes
+        │     ├── /               → HomePage (MovieList + Hero)
+        │     ├── /movie/:id      → MovieDetail + MoviePlayer
+        │     └── /comments       → Comments
+        ├── Components
+        │     ├── Hero            - featured banner
+        │     ├── MovieList       - grid of MovieCards
+        │     ├── MovieCard       - individual movie tile
+        │     ├── MovieDetail     - metadata + player
+        │     └── MoviePlayer     - <video> wrapper
+        ├── Data layer
+        │     ├── src/data/movies.json   - static movie data
+        │     └── src/lib/movieServerFn  - server functions (SSR)
+        └── Store
+              └── themeStore      - light/dark theme (Zustand)
+```
+
+---
+
+## Optimization layers
+
+---
+
+## Project structure
+
+```
+src/
+├── components/        # UI components (Hero, MovieList, MovieCard, MovieDetail, MoviePlayer, …)
+│   └── ui/            # Shadcn primitives (badge, card)
+├── data/              # movies.json — static dataset
+├── lib/               # Server functions & utilities
+├── routes/            # TanStack Router file-based routes
+├── store/             # Zustand theme store
+├── router.tsx         # Router setup
+└── main.tsx           # App entry point
+```
+
+---
+
+## Prerequisites
+
+- Node.js v16+
 - pnpm (recommended)
 
-### Installation
+## Installation
+
 ```bash
 pnpm install
 ```
 
-### Running the App
+## Running the app
+
 ```bash
 pnpm dev
 ```
-The app will be available at `http://localhost:3000` by default.
 
-## Project Structure
-- `src/components/` - UI components
-- `src/data/` - Movie data
-- `src/lib/` - Custom hooks and utilities
-- `src/routes/` - Route definitions
-- `src/store/` - State management
+Available at `http://localhost:5173` by default.
+
+---
 
 ## License
+
 MIT
-
----
-
----
-1. Suspense.
-
-Step 3 - Lazy load. 
-2. Lazy load components, images, videos
-3. 3. Lazy Load components
-
-Before
-MovieList - 27ms
-x
-after - 
-MovieList - 20ms

@@ -4,7 +4,7 @@ import { ChevronRight } from 'lucide-react';
 const Hero = () => {
 
   return (
-    <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden w-full bg-gradient-to-br from-black via-gray-900 to-black">
+    <section className="relative h-screen flex items-center justify-center overflow-hidden w-full bg-linear-to-br from-black via-gray-900 to-black">
       {/* <img
         src={"https://res.cloudinary.com/dubc3wnbv/image/upload/q_auto:low/v1771742191/hero-background_ksbmpq_2_qhn3io.avif"}
         fetchPriority='high'

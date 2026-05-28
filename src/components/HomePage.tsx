@@ -3,6 +3,7 @@ import useThemeStore from "../store/themeStore";
 import Hero from "./Hero";
 import MovieList from "./MovieList";
 import type { Movie } from "../types";
+import Header from "./Header";
 
 interface HomePageProps {
   movies: Movie[];
@@ -17,6 +18,8 @@ const HomePage: React.FC<HomePageProps> = ({ movies }) => {
 
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
+      <Header />
+
       <Hero />
       <main>
         <div className="container mx-auto">

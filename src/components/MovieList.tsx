@@ -20,7 +20,8 @@ const MovieList = ({ movies }: MovieListProps) => {
     };
 
     const handleMovieClick = (movie: Movie) => {
-        navigate({ to: `/movie/${movie.id}` });
+        console.log("Navigating to movie detail for ID:", movie.id);
+        navigate({ to: '/movie/$id', params: { id: movie.id.toString() } });
     };
 
     const handleMovieHover = (movie: Movie) => {
@@ -32,7 +33,7 @@ const MovieList = ({ movies }: MovieListProps) => {
     };
 
     return (
-        <div className="relative group flex">
+        <div className="relative flex">
             <button
                 onClick={() => handleScroll("left")}
                 className="left-0 top-0 bottom-0 bg-black/50 dark:bg-black/50 hover:bg-black/80 dark:hover:bg-black/80 text-white opacity-100 transition-all duration-300 flex items-center justify-center z-50 mr-2 p-0"

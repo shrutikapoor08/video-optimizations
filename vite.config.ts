@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import tsConfigPaths from 'vite-tsconfig-paths'
 import { analyzer } from 'vite-bundle-analyzer'
+import react from '@vitejs/plugin-react'
 
 const config = {
   mode: "development",
@@ -21,11 +22,10 @@ const config = {
   plugins: [
     tailwindcss(),
     tsConfigPaths(),
-    tanstackStart({
-      react: {
-        babel: {
-          plugins: ['babel-plugin-react-compiler'],
-        },
+    tanstackStart(),
+    react({
+      babel: {
+        plugins: ['babel-plugin-react-compiler'],
       },
     }),
     viteStaticCopy({
