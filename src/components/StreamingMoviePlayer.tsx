@@ -12,7 +12,7 @@ const MoviePlayer = ({ movie }: MoviePlayerProps) => {
         imagekitId: 'v4vma3gde',
         abs: {
             protocol: 'hls',
-            sr: [360, 480, 720, 1080]
+            sr: [360, 480, 720, 1080],
         }
     };
     const source = {
@@ -20,11 +20,10 @@ const MoviePlayer = ({ movie }: MoviePlayerProps) => {
     };
 
     return (
-        <div className="flex justify-center items-center bg-black text-white relative">
+        <div className="h-screen w-screen bg-black text-white relative">
             <IKVideoPlayer
                 ikOptions={ikOptions}
                 source={source}
-                className="w-screen h-screen"
             />
         </div>
     );

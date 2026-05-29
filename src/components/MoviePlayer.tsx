@@ -6,6 +6,8 @@ interface MoviePlayerProps {
     movie: Movie;
 }
 
+const VIDEO_ASSET_URL = "https://ik.imagekit.io/v4vma3gde/tears_of_steel_1080p.mov?tr=ar-9_16";
+
 const MoviePlayer = ({ movie }: MoviePlayerProps) => {
     return (
         <div className="bg-black text-white relative">
@@ -15,7 +17,7 @@ const MoviePlayer = ({ movie }: MoviePlayerProps) => {
                 preload="metadata"
                 aria-label="Play movie"
                 className="w-full lg:h-dvh sm:h-[250px]" controls>
-                <source src={"https://res.cloudinary.com/dubc3wnbv/video/upload/v1757295154/IMG_2779_bax6bk.mov"} type="video/mp4" />
+                <source src={VIDEO_ASSET_URL} type="video/mp4" />
                 Your browser does not support the video tag.
             </video>
 
