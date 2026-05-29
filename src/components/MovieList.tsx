@@ -20,7 +20,6 @@ const MovieList = ({ movies }: MovieListProps) => {
     };
 
     const handleMovieClick = (movie: Movie) => {
-        console.log("Navigating to movie detail for ID:", movie.id);
         navigate({ to: '/movie/$id', params: { id: movie.id.toString() } });
     };
 

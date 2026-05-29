@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowLeft } from 'lucide-react';
-import MoviePlayer from './MoviePlayer';
+import StreamingMoviePlayer from './StreamingMoviePlayer';
 import type { Movie } from '@/types';
 
 interface MovieDetailProps {
@@ -31,7 +31,7 @@ const MovieDetail: React.FC<MovieDetailProps> = ({ movie }) => {
 
     return (
         <div className="w-full mx-auto px-6 md:px-24 h-full bg-background text-foreground">
-            <MoviePlayer movie={movie} />
+            <StreamingMoviePlayer movie={movie} />
         </div>
     );
 };

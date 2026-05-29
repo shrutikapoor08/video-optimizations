@@ -8,7 +8,7 @@ interface MoviePlayerProps {
 
 const MoviePlayer = ({ movie }: MoviePlayerProps) => {
     return (
-        <div className=" bg-black text-white relative">
+        <div className="bg-black text-white relative">
             <video
                 height={250}
                 poster={TMDB_IMAGES_ASSET_URL + movie.poster_path}

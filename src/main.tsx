@@ -1,19 +1,12 @@
-import { hydrateRoot } from 'react-dom/client'
-// Import the generated route tree
-import { getRouter } from './router'
-import { RouterClient } from '@tanstack/react-router/ssr/client'
-
-const router = getRouter()
-
+import { createRoot } from 'react-dom/client'
+import { RouterProvider } from '@tanstack/react-router'
+import { createRouter } from './router'
 import reportWebVitals from './reportWebVitals.ts'
 
+const router = createRouter()
 
+createRoot(document.getElementById('app')!).render(
+  <RouterProvider router={router} />
+)
 
-// Render the app
-hydrateRoot(document, <RouterClient router={router} />)
-
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals()
