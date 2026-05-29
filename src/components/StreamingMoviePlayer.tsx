@@ -9,7 +9,11 @@ interface MoviePlayerProps {
 
 const MoviePlayer = ({ movie }: MoviePlayerProps) => {
     const ikOptions = {
-        imagekitId: 'v4vma3gde'
+        imagekitId: 'v4vma3gde',
+        abs: {
+            protocol: 'hls',
+            sr: [360, 480, 720, 1080]
+        }
     };
     const source = {
         src: 'https://ik.imagekit.io/v4vma3gde/tears_of_steel_1080p.mov'
