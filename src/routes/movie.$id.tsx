@@ -8,9 +8,7 @@ export const Route = createFileRoute('/movie/$id')({
       throw new Error('Movie ID is required')
     }
     console.log({ params })
-    return await getMovieById({
-      data: params.id
-    })
+    return await getMovieById(params.id)
   },
   component: MovieDetailPage,
   errorComponent: ({ error }) => (
