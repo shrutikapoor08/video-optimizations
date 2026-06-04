@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowLeft } from 'lucide-react';
 import StreamingMoviePlayer from './StreamingMoviePlayer';
+import MoviePlayer from './MoviePlayer';
 import type { Movie } from '@/types';
 
 interface MovieDetailProps {
